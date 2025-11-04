@@ -9,9 +9,21 @@
 .titulo button {
     width: 90px;
     height: 60px;
-    color: white;
-    background-color: rgba(23, 177, 211, 0.562);
+    color: #fff;
+    background-color:#979191;
+    font-size: 26px;
+    padding: 16px 26px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+    transition: 0.25s ease-in-out;
     
+}
+.titulo button:hover {
+    background-color: #7a7777;
+    box-shadow: 0px 6px 12px rgba(0,0,0,0.4);
+    transform: scale(1.06);
 }
 
 h1 {
@@ -30,5 +42,26 @@ h2 {
     justify-content: center;
     align-items: center;  
     gap: 10px;
+    
 }
 
+.botones button {
+    background-color: #51c3dc8f; 
+    color: #fff;
+    font-size: 18px; 
+    padding: 12px 20px; 
+    border: none;
+    border-radius: 8px; 
+    cursor: pointer;
+    transition: 0.3s ease; /* Animación suave */
+}
+
+.botones button:hover {
+    box-shadow: 0px 6px 12px rgba(0,0,0,0.4);
+    background-color: #558bcd;
+    transform: scale(1.05); /* Se agranda al pasar el mouse */
+}
+
+body {
+    background-color: rgba(22, 69, 128, 0.562);
+}

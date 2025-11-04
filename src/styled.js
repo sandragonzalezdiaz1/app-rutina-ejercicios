@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const Row = styled.div`
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* Muestra 3 imagenes en fila */
-    gap: 20px; /*Espaciado entre imagenes */
+    gap: 20px;
     max-width: 500px;
     margin: auto;
 
@@ -46,6 +46,5 @@ export const ImagenSeleccionada = styled.div`
         font-size: 16px;
         margin: 3px 0;
     }
-
 
 `;

@@ -1,5 +1,5 @@
 
-import ejercicio1 from "../assets/imagenes/ej1.png"; //Para acceder a un nivel superior se usa '../'
+import ejercicio1 from "../assets/imagenes/ej1.png"; 
 import ejercicio2 from "../assets/imagenes/ej2.png";
 import ejercicio3 from "../assets/imagenes/ej3.png";
 import ejercicio4 from "../assets/imagenes/ej4.png";

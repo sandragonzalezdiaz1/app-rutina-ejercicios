@@ -9,23 +9,24 @@ function App() {
 
   const [ejercicioActual, setEjercicioActual] = useState(0);
 
-  const trabajo = trabajosData[trabajoActual]; //Almacenamos el primer trabajo
+  const trabajo = trabajosData[trabajoActual]; // Almacenamos el primer trabajo
 
   const [contador, setContador] = useState(5);
-  const [crono, setCrono] = useState(false); //inicializamos el cronometro en false
+  const [crono, setCrono] = useState(false); // Inicializamos el cronometro en false
 
   useEffect(() => {
     if(!crono) return; //Si el cronometro no está en marcha, salimos del useEffect
 
     const temporizador = setTimeout(() => {
-      //Si el contador no ha llegado a 0, restamos 1
-      if(contador > 0) setContador((prev) => prev-1); //esto es lo mismo que contador-1 pero funciona de manera asincrona
-      //Si ha llegado a 0, cambiamos la imagen y reiniciamos el contador 
+      // Si el contador no ha llegado a 0, restamos 1
+      if(contador > 0) setContador((prev) => prev-1); // Es lo mismo que contador-1 pero funciona de manera asincrona
+    
+      // Si ha llegado a 0, cambiamos la imagen y reiniciamos el contador 
       else {
         //Si la posicion de la imagen actual es menor que la ultima posicion de la imagen del array
         if(ejercicioActual < trabajo.rutinas.length - 1){
-          setEjercicioActual((prev) => prev+1); //prev guarda la imagen actual
-          setContador(5); //Reseteamos el contador
+          setEjercicioActual((prev) => prev+1); // prev guarda la imagen actual
+          setContador(5); // Reseteamos el contador
 
         } else { //Cuando llega a la ultima imagen
           setEjercicioActual(0);
@@ -34,15 +35,16 @@ function App() {
         }
       }
      } , 1000); //Cada segundo comprueba si el contador ha llegado a 0
-    
-  }, [contador, crono, trabajoActual, ejercicioActual]);
 
-  //Funcion para navegar al trabajo siguiente
+    return () => clearTimeout(temporizador); // Limpiamos el temporizador 
+  }, [contador, crono, ejercicioActual, trabajo.rutinas.length, trabajoActual]);
+
+  // Función para navegar al trabajo siguiente
   const siguienteTrabajo = () => {
-    //En prev se guarda el trabajo actual
+    // En prev se guarda el trabajo actual
     setTrabajoActual((prev) => (prev + 1) % trabajosData.length); // % Rotacion circular: Cuando llegamos al ultimo elemento del array, vuelve al primero
-    setEjercicioActual(0); //Reseteamos en el primer ejercicio
-    setContador(5); //Reseteamos el contador para que empiece en 5
+    setEjercicioActual(0); // Reseteamos en el primer ejercicio
+    setContador(5); // Reseteamos el contador para que empiece en 5
   }
 
   const anteriorTrabajo = () =>{
@@ -54,9 +56,9 @@ function App() {
   return (
     <div>
       <div className='titulo'>
-      <button onClick={anteriorTrabajo}>⬅️ Previous</button>
+      <button onClick={anteriorTrabajo}>⬅️</button>
       <h1>{trabajo.titulo}</h1>
-      <button onClick={siguienteTrabajo}>Next ➡️</button>
+      <button onClick={siguienteTrabajo}>➡️</button>
       </div>
       <div className='botones'>
         <button onClick={() => setCrono(true)} disabled={crono}>Start routine</button>
